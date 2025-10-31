@@ -1,8 +1,7 @@
 // src/hooks/useGameConnection.ts
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useState, useCallback } from "react";
 import {nowInSec, uuidV4, SkyWayStreamFactory, SkyWayContext, SkyWayRoom, SkyWayAuthToken } from '@skyway-sdk/room';
 
-type Message = { data: any; sender: string };
 
 const token = new SkyWayAuthToken({
   jti: uuidV4(),
@@ -25,7 +24,7 @@ const token = new SkyWayAuthToken({
 }).encode("ctnY2UtA3GH7K5/4LS3BMg6VdHGfK0YJfcO2IJIiZQ8=");
 
 export function useGameConnection() {
-  const [me, setMe] = useState(null);
+  const [me, setMe] = useState<any>(null);
   const [dataStream, setDataStream] = useState(null);
 
   /**  トークン取得とContext初期化 */
@@ -45,7 +44,7 @@ export function useGameConnection() {
     const me = await room.join({ metadata: displayName });
     setMe(me);
 
-    const data = await SkyWayStreamFactory.createDataStream();
+    const data:any = await SkyWayStreamFactory.createDataStream();
     await me.publish(data);
     await setDataStream(data);
 

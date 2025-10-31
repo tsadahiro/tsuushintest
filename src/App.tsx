@@ -6,23 +6,23 @@ function App() {
   const [roomName, setRoomName] = useState("");
   const [nickname, setNickname] = useState("");
   const [myMesg, setMyMesg] = useState("");
-  const [allMesg, setAllMesg] = useState(["aaa"]);
+  const [allMesg, setAllMesg] = useState<string[]>([]);
 
-  const {me, dataStream, joinRoom} = useGameConnection();
+  const {me, dataStream, joinRoom}:any = useGameConnection();
 
-  function receiver(msg) {
-    setAllMesg((prev) => {
+  function receiver(msg:string) {
+    setAllMesg((prev:string[]) => {
       const box = [...prev, msg];
       console.log(box);
       return box;
     });
   }
-  function send(m){
+  function send(m:string){
     dataStream.write(JSON.stringify(m))
   }
   return (
     <>
-    {(me === null)?
+    {(me === null)? //通信路が確立していない。
     (<Stack direction={"row"}>
       <Button variant='contained'
         onClick={()=>{joinRoom(roomName,nickname,receiver)}}
@@ -35,7 +35,7 @@ function App() {
       ></TextField>
     </Stack>
     )
-    :
+    : // 通信路が確立してmeが定まっている時
     <Stack direction={"row"}>
       <TextField
         onChange={(e)=>{setMyMesg(e.target.value)}} 
@@ -43,6 +43,9 @@ function App() {
       <Button variant='contained' 
         onClick={()=>send(myMesg)}
       >send</Button>
+      <ul>
+        {allMesg.map((m)=><li>{m}</li>)}
+      </ul>
     </Stack>
     }
     {roomName} {nickname}
